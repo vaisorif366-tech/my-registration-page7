@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetic Products Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #444;
+            margin: 10px 0 5px;
+        }
+        .product-price {
+            color: #e91e63;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .sell-btn {
+            display: none;
+            margin: 10px auto 0;
+            padding: 8px 16px;
+            background-color: #4CAF50; /* Green */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .sell-btn.yellow {
+            background-color: #FFEB3B !important; /* Yellow */
+            color: #000;
+        }
+        #global-message {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-top: 30px;
+            min-height: 35px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cosmetic Products Collection</h1>
+    <div class="grid-container" id="product-grid"></div>
+    <div id="global-message"></div>
+
+    <script>
+        // 20ti cosmetic producter data (price 300 theke 6000 takar modhye)
+        const products = [
+            { id: 1, name: "Matte Lipstick", price: 450, img: "https://unsplash.com" },
+            { id: 2, name: "Liquid Foundation", price: 1200, img: "https://unsplash.com" },
+            { id: 3, name: "Mascara Pro", price: 850, img: "https://unsplash.com" },
+            { id: 4, name: "Eyeshadow Palette", price: 2100, img: "https://unsplash.com" },
+            { id: 5, name: "Face Serum", price: 1800, img: "https://unsplash.com" },
+            { id: 6, name: "Hydrating Moisturizer", price: 950, img: "https://unsplash.com" },
+            { id: 7, name: "Sunscreen SPF 50", price: 750, img: "https://unsplash.com" },
+            { id: 8, name: "Compact Powder", price: 600, img: "https://unsplash.com" },
+            { id: 9, name: "Blush On Kit", price: 1100, img: "https://unsplash.com" },
+            { id: 10, name: "Eyeliner Pen", price: 400, img: "https://unsplash.com" },
+            { id: 11, name: "Makeup Remover", price: 650, img: "https://unsplash.com" },
+            { id: 12, name: "Nail Polish Set", price: 500, img: "https://unsplash.com" },
+            { id: 13, name: "Luxury Perfume", price: 4500, img: "https://unsplash.com" },
+            { id: 14, name: "Night Repair Cream", price: 2300, img: "https://unsplash.com" },
+            { id: 15, name: "Hair Care Mask", price: 1350, img: "https://unsplash.com" },
+            { id: 16, name: "Brow Definer", price: 480, img: "https://unsplash.com" },
+            { id: 17, name: "BB Cream", price: 890, img: "https://unsplash.com" },
+            { id: 18, name: "Organic Lip Balm", price: 300, img: "https://unsplash.com" },
+            { id: 19, name: "Professional Brush Set", price: 3200, img: "https://unsplash.com" },
+            { id: 20, name: "Bridal Makeup Kit", price: 5900, img: "https://unsplash.com" }
+        ];
+
+        const grid = document.getElementById("product-grid");
+
+        // Dynamic vabe 20ti product page a add kora
+        products.forEach(product => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.innerHTML = `
+                <img src="${product.img}" alt="${product.name}">
+                <div class="product-name">${product.name}</div>
+                <div class="product-price">${product.price} BDT</div>
+                <button class="sell-btn" id="btn-${product.id}">sell</button>
+            `;
+
+            // Product card a click korle sobuj button show korbe
+            card.addEventListener("click", (e) => {
+                // Jodi nijer button a click na kore card er onno jaygay click hoy
+                const btn = document.getElementById(`btn-${product.id}`);
+                btn.style.display = "block";
+            });
+
+            // Sell button er functionality
+            const sellBtn = card.querySelector(".sell-btn");
+            sellBtn.addEventListener("click", (e) => {
+                e.stopPropagation(); // Card click event theke bachanor jonno
+                sellBtn.classList.add("yellow"); // Button yellow hobe
+                document.getElementById("global-message").innerText = "done"; // Screen a done dekhabe
+            });
+
+            grid.appendChild(card);
+        });
+    </script>
+
+</body>
+</html>
